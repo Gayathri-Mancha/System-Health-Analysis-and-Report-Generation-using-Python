@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Valve Readiness Report</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+  <!-- PDF-safe inline table styles -->
+  <style>
+  body {
+    font-family: Arial, sans-serif;
+    margin: 10mm;
+    background-color: #fff;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+
+  table, th, td {
+    border: 1px solid black;
+  }
+
+  th, td {
+    padding: 8px;
+    text-align: center;
+    word-wrap: break-word;
+    font-size: 12px;
+  }
+
+  .text-center {
+    text-align: center;
+    font-size: 18px;
+    font-weight: bold;
+    margin: 10px 0;
+  }
+
+  @media print {
+    .button-container {
+      display: none !important;
+    }
+  }
+  </style>
+</head>
+<body>
+  {% block content %}{% endblock %}
+</body>
+</html>

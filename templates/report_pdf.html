@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="text-center">MIXING FACILITY VALVE READINESS REPORT</div>
+
+<!-- Flash Messages -->
+{% with messages = get_flashed_messages() %}
+  {% if messages %}
+    <ul style="list-style-type: none; padding: 0;">
+      {% for message in messages %}
+        <li style="color: green; font-weight: bold; text-align: center;">{{ message }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+{% endwith %}
+
+
+{% for valve in valves %}
+  {% set feedback = data.get(valve.tag, {}) %}
+
+  {% if loop.index0 % 10 == 0 %}
+  <div style="page-break-before: always;"></div>
+  {% endif %}
+
+  <table style="width: 100%; border-collapse: collapse; margin-bottom: 10px; page-break-inside: avoid;">
+    {% if loop.index0 % 10 == 0 %}
+    <thead>
+      <tr>
+        <th rowspan="2">S. No.</th>
+        <th rowspan="2">Tag Name</th>
+        <th rowspan="2">Location</th>
+        <th rowspan="2">Purpose</th>
+        <th rowspan="2">Command</th>
+        <th colspan="4">Command Relay Status</th>
+        <th colspan="2">Valve Status</th>
+        <th rowspan="2">Response Time(sec)</th>
+      </tr>
+      <tr>
+        <th>R3 Main</th>
+        <th>R3 Redt</th>
+        <th>R4 Main</th>
+        <th>R4 Redt</th>
+        <th>Main</th>
+        <th>Redt.</th>
+      </tr>
+    </thead>
+    {% endif %}
+    <tbody>
+      <tr>
+        <td rowspan="2">{{ loop.index }}</td>
+        <td rowspan="2">{{ valve.tag }}</td>
+        <td rowspan="2">{{ valve.location }}</td>
+        <td rowspan="2">{{ valve.purpose }}</td>
+        <td>OPEN</td>
+        <td>{{ feedback.r3_main if feedback else "" }}</td>
+        <td>{{ feedback.r3_redt if feedback else "" }}</td>
+        <td>{{ feedback.r4_main if feedback else "" }}</td>
+        <td>{{ feedback.r4_redt if feedback else "" }}</td>
+        <td class="{{ 'na-cell' if feedback.valve_main == 'N/A' else '' }}">{{ feedback.valve_main if feedback else '' }}</td>
+        <td class="{{ 'na-cell' if feedback.valve_redt == 'N/A' else '' }}">{{ feedback.valve_redt if feedback else '' }}</td>
+        <td class="{{ 'na-cell' if feedback.response_on == 'N/A' else '' }}">{{ feedback.response_on if feedback else '' }}</td>
+      </tr>
+      <tr>
+        <td>CLOSE</td>
+        <td>{{ feedback.r3_main if feedback else "" }}</td>
+        <td>{{ feedback.r3_redt if feedback else "" }}</td>
+        <td>{{ feedback.r4_main if feedback else "" }}</td>
+        <td>{{ feedback.r4_redt if feedback else "" }}</td>
+        <td class="{{ 'na-cell' if feedback.valve_main == 'N/A' else '' }}">{{ feedback.valve_main if feedback else '' }}</td>
+        <td class="{{ 'na-cell' if feedback.valve_redt == 'N/A' else '' }}">{{ feedback.valve_redt if feedback else '' }}</td>
+        <td class="{{ 'na-cell' if feedback.response_off == 'N/A' else '' }}">{{ feedback.response_off if feedback else '' }}</td>
+      </tr>
+    </tbody>
+  </table>
+{% endfor %}
+{% endblock %}
